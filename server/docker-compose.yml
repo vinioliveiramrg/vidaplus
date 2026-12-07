@@ -1,0 +1,16 @@
+# Alternativa à instalação do PostgreSQL: sobe um PostgreSQL 16 no Docker
+#   docker compose up -d      (dentro da pasta server)
+services:
+  postgres:
+    image: postgres:16
+    container_name: vidaplus-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: vidaplus
+    ports:
+      - "5432:5432"
+    volumes:
+      - vidaplus-dados:/var/lib/postgresql/data
+volumes:
+  vidaplus-dados:

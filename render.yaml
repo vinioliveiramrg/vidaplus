@@ -1,0 +1,25 @@
+# Blueprint do Render (render.com): cria o banco PostgreSQL e o site do VidaPlus.
+# No Render: New > Blueprint > escolha este repositório > Apply.
+databases:
+  - name: vidaplus-db
+    databaseName: vidaplus
+    user: vidaplus
+    plan: free
+
+services:
+  - type: web
+    name: vidaplus
+    runtime: node
+    plan: free
+    buildCommand: npm run build:deploy
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vidaplus-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
